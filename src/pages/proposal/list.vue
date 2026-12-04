@@ -61,7 +61,7 @@ function openDetail(proposal: Proposal) {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="我的提案" />
+    <GlassNavBar section="新菜手记" title="我的提案" />
 
     <view
       v-for="proposal in proposals"
@@ -107,7 +107,7 @@ function openDetail(proposal: Proposal) {
   padding: 16rpx 20rpx;
   border-radius: 16rpx;
   background-color: $lg-accent-soft;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 24rpx;
   line-height: 1.5;
 }
@@ -136,12 +136,12 @@ function openDetail(proposal: Proposal) {
 .more__text {
   font-size: 24rpx;
   font-weight: 600;
-  color: $lg-accent;
+  color: var(--menu-link);
 }
 
 .more__chev {
   font-size: 26rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
 }
 
 .tag {

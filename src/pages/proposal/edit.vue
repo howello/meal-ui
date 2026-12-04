@@ -76,7 +76,7 @@ async function submit() {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="提交新菜" />
+    <GlassNavBar section="新菜手记" title="提交新菜" />
 
     <view class="note">想吃什么就提，AI 会自动审核；通过后会出现在点餐区</view>
 
@@ -133,7 +133,7 @@ async function submit() {
   padding: 20rpx 24rpx;
   border-radius: 20rpx;
   background-color: $lg-accent-soft;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 24rpx;
   line-height: 1.5;
   margin-bottom: 24rpx;

@@ -109,7 +109,7 @@ function openDish() {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="提案详情" />
+    <GlassNavBar section="新菜手记" title="提案详情" />
 
     <view v-if="proposal" class="detail">
       <view class="card head">
@@ -235,7 +235,7 @@ function openDish() {
   padding: 14rpx 18rpx;
   border-radius: 16rpx;
   background-color: $lg-accent-soft;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 23rpx;
   line-height: 1.5;
 }
@@ -282,7 +282,7 @@ function openDish() {
   font-weight: 600;
   padding: 6rpx 18rpx;
   border-radius: 999rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   background-color: $lg-accent-soft;
 }
 

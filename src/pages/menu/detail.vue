@@ -200,7 +200,7 @@ function addToCart() {
 
 <template>
   <view class="theme-page" :class="themeRootClass">
-    <GlassNavBar title="菜品详情">
+    <GlassNavBar section="家庭菜单" title="菜品详情">
       <template #right>
         <view v-if="canEdit && dish" class="nav-edit" @click="openEdit">
           <image class="nav-edit__ic" :src="editIcon" />
@@ -421,7 +421,7 @@ function addToCart() {
   padding: 6rpx 16rpx;
   border-radius: 999rpx;
   background-color: $lg-accent-soft;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-weight: 600;
 }
 
@@ -511,7 +511,7 @@ function addToCart() {
   text-align: center;
   border-radius: 50%;
   border: 1rpx solid $lg-accent-border;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-fill-2;
   font-size: 32rpx;
 }

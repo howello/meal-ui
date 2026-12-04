@@ -150,7 +150,7 @@ async function submit() {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="注册" />
+    <GlassNavBar section="加入餐桌" title="注册" />
 
     <text class="tip">请向家庭管理员索取「家庭邀请码」，注册后即加入对应家庭。邀请码 1 天有效，过期请让管理员重新生成</text>
 
@@ -252,7 +252,7 @@ async function submit() {
 
 .field__captcha-text {
   font-size: 26rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   padding: 0 16rpx;
 }
 

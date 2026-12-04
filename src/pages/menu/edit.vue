@@ -461,7 +461,7 @@ async function aiUpdate() {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="编辑菜品">
+    <GlassNavBar section="家庭菜单" title="编辑菜品">
       <template #right>
         <view
           v-if="!loading"
@@ -1048,7 +1048,7 @@ async function aiUpdate() {
 
 .tag__text {
   font-size: 24rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
 }
 
 .tag__del {
@@ -1083,7 +1083,7 @@ async function aiUpdate() {
   border-radius: 999rpx;
   font-size: 26rpx;
   font-weight: 600;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-fill-2;
   border: 1rpx solid $lg-accent-border;
 }
@@ -1125,7 +1125,7 @@ async function aiUpdate() {
   line-height: 48rpx;
   text-align: center;
   font-size: 26rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
 }
 
 .step-row,
@@ -1172,7 +1172,7 @@ async function aiUpdate() {
   border-radius: 999rpx;
   font-size: 26rpx;
   font-weight: 600;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-fill-2;
   border: 1rpx dashed $lg-accent-border;
 }

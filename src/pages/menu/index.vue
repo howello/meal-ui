@@ -102,7 +102,7 @@ const cancelFrame: (id: number) => void =
   typeof cancelAnimationFrame === "function" ? (id) => cancelAnimationFrame(id) : (id) => clearTimeout(id);
 
 const cartIcon = svgIcon("cart", "#FFFFFF");
-const searchIcon = svgIcon("search", "#ff6b35");
+const searchIcon = svgIcon("search", "#ac4028");
 
 onReady(async () => {
   await nextTick();
@@ -1009,7 +1009,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
 
 <template>
   <view class="app-fixed app-fixed--topnav" :class="themeRootClass" @tap="onMenuPageTap">
-    <GlassNavBar title="今天吃什么" hide-back>
+    <GlassNavBar section="家庭菜单" title="今天吃什么" hide-back>
       <template #right>
         <KitchenMessageButton />
       </template>
@@ -1211,7 +1211,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
             >
               <view class="dish__cover-wrap">
                 <CachedImage v-if="dish.cover" class="dish__cover" :src="dish.cover" mode="aspectFill" lazy-load />
-                <view v-else class="dish__cover dish__cover--ph">{{ dish.name }}</view>
+                <view v-else class="dish__cover dish__cover--ph"><image class="dish__illustration" src="/static/table-bowl.svg" mode="aspectFit" /></view>
               </view>
 
               <view class="dish__body">
@@ -1339,7 +1339,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
   gap: 8rpx;
   flex: 0 0 auto;
   font-size: 26rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-weight: 700;
   padding: 12rpx 26rpx;
   border-radius: 999rpx;
@@ -1387,7 +1387,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
 }
 
 .search-panel__title-ic {
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 24rpx;
 }
 
@@ -1435,7 +1435,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
   width: 52rpx;
   height: 52rpx;
   border: 4rpx solid $lg-accent-soft;
-  border-top-color: $lg-accent;
+  border-top-color: var(--menu-link);
   border-radius: 50%;
   animation: search-spin 0.8s linear infinite;
 }
@@ -1509,7 +1509,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
   height: 54rpx;
   line-height: 54rpx;
   border-radius: 16rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-accent-soft;
   font-size: 27rpx;
   text-align: center;
@@ -1545,7 +1545,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
 }
 
 .search-candidate__selected {
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 20rpx;
   font-weight: 700;
 }
@@ -1568,7 +1568,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
 .search-panel__retry {
   display: block;
   padding: 12rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 22rpx;
   font-weight: 700;
   text-align: center;
@@ -1606,7 +1606,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
 }
 
 .search-new-dish__title {
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 23rpx;
   font-weight: 700;
 }
@@ -1617,7 +1617,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
 }
 
 .search-new-dish__arrow {
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 32rpx;
 }
 
@@ -1755,7 +1755,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
 .dish__cover-wrap {
   flex: 0 0 calc(50% - 10rpx);
   width: calc(50% - 10rpx);
-  min-height: 320rpx;
+  min-height: 252rpx;
   position: relative;
   border-radius: 24rpx;
   overflow: hidden;
@@ -1778,7 +1778,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
   right: 0;
   bottom: 0;
   left: 0;
-  background: linear-gradient(135deg, $lg-accent-2, $lg-accent);
+  background: #f3dfbd;
   color: #fff;
   font-size: 24rpx;
   font-weight: 600;
@@ -1817,7 +1817,9 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
   box-shadow: 0 4rpx 10rpx $lg-accent-shadow;
 }
 
+.dish__illustration { width: 80%; height: 132rpx; }
 .dish__name {
+  font-family: $menu-heading;
   flex: 1;
   min-width: 0;
   font-size: 31rpx;
@@ -1882,7 +1884,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
   line-height: 1.6;
   padding: 2rpx 14rpx;
   border-radius: 999rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-accent-soft;
   border: 1rpx solid $lg-accent-border;
   font-weight: 600;
@@ -1915,7 +1917,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
   line-height: 50rpx;
   text-align: center;
   border-radius: 50%;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-fill;
   border: 1rpx solid $lg-accent-border;
   font-size: 32rpx;
@@ -1998,7 +2000,7 @@ async function pickCategory(categoryKey: number | SpecialGroupKey) {
 .skeleton-row__ph {
   flex: 0 0 calc(50% - 10rpx);
   width: calc(50% - 10rpx);
-  min-height: 320rpx;
+  min-height: 252rpx;
   border-radius: 24rpx;
 }
 

@@ -113,7 +113,7 @@ function doCancel(order: Order) {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar :title="title" />
+    <GlassNavBar section="点餐记录" :title="title" />
 
     <!-- 状态筛选：五个等宽分段塞进一条玻璃胶囊，小屏也不会换行 -->
     <view class="filters">
@@ -280,7 +280,7 @@ function doCancel(order: Order) {
 
 .tag--primary {
   background-color: $lg-accent-soft;
-  color: $lg-accent;
+  color: var(--menu-link);
 }
 
 .tag--ok {

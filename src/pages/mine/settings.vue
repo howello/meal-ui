@@ -154,7 +154,7 @@ async function save() {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="资料设置" />
+    <GlassNavBar section="我的餐桌" title="资料设置" />
 
     <GlassCard class="avatar-card">
       <view class="avatar" @click="chooseAvatar">

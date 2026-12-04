@@ -44,7 +44,7 @@ const CHEF_TABS: TabItem[] = [
  */
 const tabs = computed<TabItem[]>(() => (userStore.tabMode === "kitchen" ? CHEF_TABS : EATER_TABS));
 
-const activeColor = "#FF6B35";
+const activeColor = "#ac4028";
 /** 未选中图标色：深色下略提亮，保证在深底上的可见度 */
 const normalColor = computed(() => (themeStore.isDark ? "#9aa0ab" : "#8b93a7"));
 
@@ -90,7 +90,7 @@ function switchTo(item: TabItem) {
   align-items: center;
   justify-content: space-around;
   height: 108rpx;
-  border-radius: 44rpx;
+  border-radius: 30rpx;
   padding: 0 12rpx;
 }
 
@@ -109,7 +109,7 @@ function switchTo(item: TabItem) {
 }
 
 .tab--on {
-  color: $lg-accent;
+  color: var(--menu-link);
   font-weight: 600;
   background: $lg-accent-soft;
 }

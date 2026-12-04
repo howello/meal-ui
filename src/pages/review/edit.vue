@@ -107,7 +107,7 @@ async function submit() {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="写评价" />
+    <GlassNavBar section="餐后手记" title="写评价" />
 
     <view v-if="order" class="card">
       <view class="row-between">
@@ -167,7 +167,7 @@ async function submit() {
 
     <view class="card row-between">
       <text class="menu__text">匿名评价</text>
-      <switch :checked="anonymous" color="#FF6B35" @change="anonymous = (($event as any).detail as any).value" />
+      <switch :checked="anonymous" color="#ac4028" @change="anonymous = (($event as any).detail as any).value" />
     </view>
 
     <view class="submit" :class="{ 'submit--disabled': submitting }" @click="submit">
@@ -255,7 +255,7 @@ async function submit() {
 
 .score__text {
   font-size: 26rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-weight: 600;
 }
 

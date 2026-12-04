@@ -264,7 +264,7 @@ const codeExpireText = computed(() => {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="家庭与成员" />
+    <GlassNavBar section="我的家庭" title="家庭与成员" />
 
     <template v-if="!isManager">
       <GlassCard>
@@ -385,7 +385,7 @@ const codeExpireText = computed(() => {
   font-size: 40rpx;
   font-weight: 700;
   letter-spacing: 4rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
 }
 
 .code-card__btn {
@@ -525,7 +525,7 @@ const codeExpireText = computed(() => {
   font-size: 20rpx;
   padding: 4rpx 14rpx;
   border-radius: 999rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-accent-soft;
   font-weight: 600;
 }
@@ -538,7 +538,7 @@ const codeExpireText = computed(() => {
 
 .op {
   font-size: 26rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
 }
 
 .op--danger {
