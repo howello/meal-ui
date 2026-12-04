@@ -107,7 +107,7 @@ async function submit() {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="确认下单" />
+    <GlassNavBar section="点餐记录" title="确认下单" />
 
     <view class="card">
       <view class="row-between">
@@ -246,7 +246,7 @@ async function submit() {
 }
 
 .assign-option--on {
-  border-color: $lg-accent;
+  border-color: var(--menu-link);
   background-color: $lg-accent-soft;
 }
 
@@ -267,7 +267,7 @@ async function submit() {
   padding: 20rpx 24rpx;
   border-radius: 20rpx;
   background-color: $lg-accent-soft;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 24rpx;
   line-height: 1.5;
 }

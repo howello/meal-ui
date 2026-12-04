@@ -50,7 +50,7 @@ function onClick() {
 .gbtn--primary {
   color: #fff;
   background: linear-gradient(135deg, $lg-accent, $lg-accent-2);
-  box-shadow: 0 24rpx 52rpx $lg-accent-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4rpx 10rpx $lg-accent-shadow;
 }
 
 .gbtn--ghost {

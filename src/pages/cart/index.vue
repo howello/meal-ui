@@ -158,7 +158,7 @@ function goConfirm() {
 
 <template>
   <view class="app-fixed app-fixed--topnav" :class="themeRootClass">
-    <GlassNavBar title="购物车" hide-back>
+    <GlassNavBar section="本餐菜单" title="购物车" hide-back>
       <template #right>
         <view class="nav-actions">
           <text v-if="!cartStore.isEmpty" class="nav-clear" @click="clearAll">清空</text>
@@ -396,7 +396,7 @@ function goConfirm() {
   text-align: center;
   border-radius: 50%;
   border: 1rpx solid $lg-accent-border;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-fill-2;
   font-size: 28rpx;
 }

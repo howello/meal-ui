@@ -178,7 +178,7 @@ function goReview() {
 
 <template>
   <view class="theme-page" :class="themeRootClass">
-    <GlassNavBar title="订单详情" />
+    <GlassNavBar section="点餐记录" title="订单详情" />
 
     <view v-if="order" class="page-body">
       <view class="card status">
@@ -264,7 +264,7 @@ function goReview() {
   display: block;
   font-size: 34rpx;
   font-weight: 700;
-  color: $lg-accent;
+  color: var(--menu-link);
 }
 
 .status__hint {
@@ -302,7 +302,7 @@ function goReview() {
 }
 
 .timeline__node--done .timeline__label {
-  color: $lg-accent;
+  color: var(--menu-link);
   font-weight: 600;
 }
 

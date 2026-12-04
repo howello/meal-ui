@@ -48,7 +48,7 @@ const year = new Date().getFullYear();
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="关于" />
+    <GlassNavBar section="家庭餐桌" title="关于" />
 
     <GlassCard class="hero">
       <view class="hero__logo">
@@ -117,7 +117,7 @@ const year = new Date().getFullYear();
   border-radius: 999rpx;
   font-size: 24rpx;
   font-weight: 600;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-accent-soft;
   border: 1px solid $lg-accent-border;
 }
@@ -129,7 +129,7 @@ const year = new Date().getFullYear();
   border-radius: 999rpx;
   font-size: 26rpx;
   font-weight: 600;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-accent-soft;
   border: 1px solid $lg-accent-border;
 }

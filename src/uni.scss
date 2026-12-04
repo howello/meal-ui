@@ -16,8 +16,8 @@
 
 /* ---- 家庭点餐端主题：暖食橙 ---- */
 /* 与 docs/点餐/点餐端页面规划示意.html 的 A 方案一致：浅色底 + 白色卡片 + 橙色主色 */
-$meal-primary: #FF6B35;
-$meal-primary-2: #FF9061;
+$meal-primary: #ac4028;
+$meal-primary-2: #af442d;
 $meal-primary-soft: #FFF1EA;
 $meal-primary-fg: #FFFFFF;
 $meal-bg: #F5F3F0;
@@ -68,104 +68,76 @@ $lg-warn: var(--lg-warn);
 $lg-ok: var(--lg-ok);
 $lg-danger: var(--lg-danger);
 
-/* 强调色：暖橙（恒定，保留品牌识别度） */
-$lg-accent: #ff6b35;
-$lg-accent-2: #ffa061;
-$lg-accent-shadow: rgba(255, 107, 53, 0.4);
+/* 家常菜单：纸色底、墨色标题与番茄红操作色。保留原令牌名以兼容既有组件。 */
+$lg-accent: #ac4028;
+$lg-accent-2: #af442d;
+$lg-accent-shadow: rgba(125, 51, 29, .16);
+$lg-blur: 0px;
+$lg-sat: 100%;
+$menu-heading: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+@mixin lg-ambient-bg { background: #f6f1e7; }
+@mixin lg-ambient-bg-dark { background: #221e19; }
 
-/* 玻璃参数（恒定） */
-$lg-blur: 30px;
-$lg-sat: 190%;
-
-/* 环境光三色（浅色，仅 page / uni-page 用；深色见 lg-ambient-bg-dark） */
-$lg-amb-1: #93a6ff;
-$lg-amb-2: #c6a6ff;
-$lg-amb-3: #9fd4ff;
-
-/* 环境光背景（浅蓝紫渐变 + 柔和光斑）：page（各端）与 uni-page（H5 整页容器）共用 */
-@mixin lg-ambient-bg {
-  background:
-    radial-gradient(24% 18% at 24% 16%, rgba(255, 255, 255, 0.85), transparent 70%),
-    radial-gradient(26% 20% at 82% 32%, rgba(180, 200, 255, 0.55), transparent 72%),
-    radial-gradient(22% 18% at 40% 86%, rgba(210, 180, 255, 0.5), transparent 72%),
-    radial-gradient(120% 78% at 12% -6%, $lg-amb-1 0%, transparent 54%),
-    radial-gradient(105% 70% at 104% 14%, $lg-amb-2 0%, transparent 52%),
-    radial-gradient(130% 90% at 50% 112%, $lg-amb-3 0%, transparent 58%),
-    linear-gradient(165deg, #f2f5ff 0%, #e9edff 42%, #f4ecff 100%);
-}
-
-/* 深色环境光背景（方案 B 石墨中性）：中性近黑灰渐变 + 极弱冷光斑 */
-@mixin lg-ambient-bg-dark {
-  background:
-    radial-gradient(24% 18% at 24% 16%, rgba(255, 255, 255, 0.06), transparent 70%),
-    radial-gradient(26% 20% at 82% 32%, rgba(150, 170, 255, 0.08), transparent 72%),
-    radial-gradient(22% 18% at 40% 86%, rgba(180, 160, 255, 0.06), transparent 72%),
-    radial-gradient(120% 80% at 10% -8%, #262a36 0%, transparent 58%),
-    radial-gradient(100% 70% at 100% 10%, #2c2838 0%, transparent 55%),
-    radial-gradient(120% 90% at 50% 116%, #1d2028 0%, transparent 60%),
-    linear-gradient(165deg, #101216 0%, #15171d 45%, #0f1116 100%);
-}
-
-/* 浅色令牌：定义在 page / uni-page 上（页面里的 $lg-* 即 var(--lg-*)） */
 @mixin lg-theme-light {
-  --lg-ink: #1b2130;
-  --lg-ink-2: #5c6478;
-  --lg-ink-3: #8b93a7;
-  --lg-line: rgba(120, 130, 170, 0.16);
-  --lg-glass: rgba(255, 255, 255, 0.14);
-  --lg-glass-strong: rgba(255, 255, 255, 0.24);
-  --lg-glass-weak: rgba(255, 255, 255, 0.07);
-  --lg-border: rgba(255, 255, 255, 0.62);
-  --lg-edge: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.5px rgba(255, 255, 255, 0.4);
-  --lg-shadow: 0 10px 30px rgba(70, 82, 150, 0.13);
-  --lg-shadow-sm: 0 6px 18px rgba(70, 82, 150, 0.09);
-  --lg-accent-soft: rgba(255, 107, 53, 0.14);
-  --lg-accent-border: rgba(255, 107, 53, 0.22);
-  --lg-fill: rgba(255, 255, 255, 0.72);
-  --lg-fill-2: rgba(255, 255, 255, 0.6);
-  --lg-fill-3: rgba(255, 255, 255, 0.5);
-  --lg-fill-4: rgba(255, 255, 255, 0.82);
-  --lg-fill-bar: rgba(255, 255, 255, 0.45);
-  --lg-shimmer-1: rgba(255, 255, 255, 0.45);
-  --lg-shimmer-2: rgba(255, 255, 255, 0.15);
-  --lg-mask: rgba(30, 35, 70, 0.28);
-  --lg-warn-soft: #fff4e5;
-  --lg-warn: #d97706;
-  --lg-ok-soft: #e7f8f0;
-  --lg-ok: #0e9f5e;
-  --lg-danger-soft: #fdecec;
-  --lg-danger: #ef4444;
+  --lg-ink: #30291f;
+  --lg-ink-2: #61594d;
+  --lg-ink-3: #73695e;
+  --lg-line: #ded5c8;
+  --lg-glass: #fffdf8;
+  --lg-glass-strong: #fffdf8;
+  --lg-glass-weak: #f6f1e7;
+  --lg-border: #ded5c8;
+  --lg-accent-soft: #fbe5d7;
+  --lg-accent-border: #dfac94;
+  --lg-fill: #fffdf8;
+  --lg-fill-2: #faf5eb;
+  --lg-fill-3: #f3ecdf;
+  --lg-fill-4: #fffdf8;
+  --lg-fill-bar: #faf6ed;
+  --lg-shimmer-1: #f6efe3;
+  --lg-shimmer-2: #e8dfd1;
+  --lg-mask: #40372666;
+  --lg-warn-soft: #f7eacd;
+  --lg-warn: #805600;
+  --lg-ok-soft: #e3eedf;
+  --lg-ok: #386540;
+  --lg-danger-soft: #fce4df;
+  --lg-danger: #a73025;
+  --lg-edge: inset 0 0 0 0 transparent;
+  --lg-shadow: 0 4px 14px rgba(52, 36, 17, .06);
+  --lg-shadow-sm: 0 2px 6px rgba(52, 36, 17, .04);
+  --menu-link: #a73b24;
 }
 
-/* 深色令牌（方案 B 石墨中性）：由 App.vue 的 .theme-dark 覆盖 */
 @mixin lg-theme-dark {
-  --lg-ink: #f2f3f5;
-  --lg-ink-2: #a6a9b3;
-  --lg-ink-3: #757982;
-  --lg-line: rgba(255, 255, 255, 0.09);
-  --lg-glass: rgba(255, 255, 255, 0.07);
-  --lg-glass-strong: rgba(255, 255, 255, 0.12);
-  --lg-glass-weak: rgba(255, 255, 255, 0.04);
-  --lg-border: rgba(255, 255, 255, 0.12);
-  --lg-edge: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 0.5px rgba(255, 255, 255, 0.05);
-  --lg-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-  --lg-shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.4);
-  --lg-accent-soft: rgba(255, 107, 53, 0.18);
-  --lg-accent-border: rgba(255, 107, 53, 0.4);
-  --lg-fill: rgba(255, 255, 255, 0.1);
-  --lg-fill-2: rgba(255, 255, 255, 0.09);
-  --lg-fill-3: rgba(255, 255, 255, 0.08);
-  --lg-fill-4: rgba(255, 255, 255, 0.13);
-  --lg-fill-bar: rgba(255, 255, 255, 0.07);
-  --lg-shimmer-1: rgba(255, 255, 255, 0.08);
-  --lg-shimmer-2: rgba(255, 255, 255, 0.03);
-  --lg-mask: rgba(0, 0, 0, 0.5);
-  --lg-warn-soft: rgba(217, 119, 6, 0.18);
-  --lg-warn: #ffb020;
-  --lg-ok-soft: rgba(14, 159, 94, 0.18);
-  --lg-ok: #4ade9a;
-  --lg-danger-soft: rgba(239, 68, 68, 0.18);
-  --lg-danger: #ff6b6b;
+  --lg-ink: #f6ecdf;
+  --lg-ink-2: #d2c5b5;
+  --lg-ink-3: #bdad99;
+  --lg-line: #514538;
+  --lg-glass: #302922;
+  --lg-glass-strong: #372f27;
+  --lg-glass-weak: #2a241f;
+  --lg-border: #514538;
+  --lg-accent-soft: #513428;
+  --lg-accent-border: #90583e;
+  --lg-fill: #302922;
+  --lg-fill-2: #383027;
+  --lg-fill-3: #41362c;
+  --lg-fill-4: #372f27;
+  --lg-fill-bar: #29231d;
+  --lg-shimmer-1: #40352a;
+  --lg-shimmer-2: #342d25;
+  --lg-mask: #100d0ab3;
+  --lg-warn-soft: #45341f;
+  --lg-warn: #f5bf63;
+  --lg-ok-soft: #29382a;
+  --lg-ok: #a9d69c;
+  --lg-danger-soft: #4d2827;
+  --lg-danger: #ffa093;
+  --lg-edge: inset 0 0 0 0 transparent;
+  --lg-shadow: 0 4px 14px rgba(52, 36, 17, .06);
+  --lg-shadow-sm: 0 2px 6px rgba(52, 36, 17, .04);
+  --menu-link: #ffa383;
 }
 
 /* 行为相关颜色 */

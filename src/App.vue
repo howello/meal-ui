@@ -157,13 +157,19 @@ page {
 }
 
 .section-title {
+  font-family: $menu-heading;
+  color: $lg-ink;
   font-size: 30rpx;
   font-weight: 600;
   margin-bottom: 16rpx;
 }
 
 .empty {
-  padding: 120rpx 0;
+  margin: 24rpx;
+  padding: 64rpx 24rpx;
+  border: 1px dashed $lg-border;
+  border-radius: 20rpx;
+  background: $lg-glass-weak;
   text-align: center;
   color: $lg-ink-2;
   font-size: 26rpx;
@@ -247,7 +253,7 @@ uni-page-body {
   font-weight: 600;
   padding: 6rpx 18rpx;
   border-radius: 999rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-accent-soft;
   border: 1px solid $lg-accent-border;
 }

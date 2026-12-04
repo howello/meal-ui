@@ -8,7 +8,7 @@ import { computed, onMounted, ref } from "vue";
  * 设为 true 可强制隐藏，用于「今天吃什么 / 购物车 / 个人中心」这类带底部导航、
  * 随时可以切走的根级页面。
  */
-const props = withDefaults(defineProps<{ title?: string; hideBack?: boolean }>(), {
+const props = withDefaults(defineProps<{ title?: string; section?: string; hideBack?: boolean }>(), {
   title: "",
   hideBack: false,
 });
@@ -42,7 +42,7 @@ function goBack() {
           <text class="gnb__back-ic">‹</text>
         </view>
       </view>
-      <text class="gnb__title">{{ title }}</text>
+      <view class="gnb__heading"><text class="gnb__section">{{ section }}</text><text class="gnb__title">{{ title }}</text></view>
       <view class="gnb__side gnb__side--right">
         <slot name="right" />
       </view>
@@ -60,7 +60,7 @@ function goBack() {
   right: 0;
   z-index: 100;
   padding-top: var(--status-bar-height);
-  border-radius: 0 0 36rpx 36rpx;
+  box-sizing: border-box;
   border-bottom: 1rpx solid $lg-border;
   background: $lg-fill-bar;
   backdrop-filter: blur($lg-blur) saturate($lg-sat);
@@ -102,8 +102,11 @@ function goBack() {
   color: $lg-ink;
 }
 
+.gnb__heading { flex: 1; min-width: 0; text-align: center; }
+.gnb__section { display: block; font-size: 18rpx; letter-spacing: 3rpx; line-height: 1.15; font-weight: 700; color: var(--menu-link); }
 .gnb__title {
-  flex: 1;
+  display: block;
+  font-family: $menu-heading;
   min-width: 0;
   text-align: center;
   font-size: 32rpx;

@@ -225,8 +225,9 @@ function goRegister() {
       <view class="login__logo glass glass--strong">
         <image class="login__logo-img" src="/static/logo.png" mode="aspectFit" />
       </view>
+      <text class="login__kicker">家庭点餐</text>
       <text class="login__title">家里吃什么</text>
-      <text class="login__sub">登录后开始点餐</text>
+      <text class="login__sub">挑几道家常菜，一家人一起吃。</text>
 
       <view class="field glass">
         <text class="field__label">账号</text>
@@ -278,9 +279,9 @@ function goRegister() {
   bottom: 0;
   left: 0;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow-y: auto;
   /* 本页是自定义导航栏（navigationStyle: custom），App 端要给状态栏留出高度 */
-  padding: calc(160rpx + var(--status-bar-height)) 52rpx 60rpx;
+  padding: calc(84rpx + var(--status-bar-height)) 52rpx 60rpx;
   display: flex;
   flex-direction: column;
 }
@@ -301,8 +302,10 @@ function goRegister() {
   display: block;
 }
 
+.login__kicker { color:var(--menu-link); letter-spacing:5rpx; font-size:22rpx; font-weight:700; margin-bottom:8rpx; }
 .login__title {
-  font-size: 44rpx;
+  font-family: $menu-heading;
+  font-size: 56rpx;
   font-weight: 700;
   color: $lg-ink;
 }
@@ -350,7 +353,7 @@ function goRegister() {
 
 .field__captcha-text {
   font-size: 26rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   padding: 0 16rpx;
 }
 
@@ -383,7 +386,7 @@ function goRegister() {
 
 .login__register-link {
   font-size: 24rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-weight: 600;
 }
 

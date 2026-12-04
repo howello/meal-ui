@@ -159,7 +159,7 @@ function onAvatarTap() {
 
 <template>
   <view class="app-fixed app-fixed--topnav" :class="themeRootClass">
-    <GlassNavBar title="个人中心" hide-back />
+    <GlassNavBar section="我的餐桌" title="个人中心" hide-back />
 
     <view class="app-fixed__scroll app-fixed__scroll--tabbed">
       <GlassCard class="profile">
@@ -325,7 +325,7 @@ function onAvatarTap() {
   font-size: 20rpx;
   padding: 4rpx 14rpx;
   border-radius: 999rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-accent-soft;
   font-weight: 600;
 }

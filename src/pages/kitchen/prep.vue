@@ -148,7 +148,7 @@ function toggle(item: PrepPlanItem) {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar title="备菜清单" />
+    <GlassNavBar section="厨房手册" title="备菜清单" />
 
     <view class="card head">
       <view class="row-between">
@@ -228,7 +228,7 @@ function toggle(item: PrepPlanItem) {
 .head__progress {
   font-size: 24rpx;
   font-weight: 600;
-  color: $lg-accent;
+  color: var(--menu-link);
   background-color: $lg-accent-soft;
   padding: 6rpx 18rpx;
   border-radius: 999rpx;
@@ -271,7 +271,7 @@ function toggle(item: PrepPlanItem) {
 .state__action-text {
   font-size: 26rpx;
   font-weight: 600;
-  color: $lg-accent;
+  color: var(--menu-link);
 }
 
 .list {
@@ -349,7 +349,7 @@ function toggle(item: PrepPlanItem) {
 .item__amount {
   font-size: 26rpx;
   font-weight: 600;
-  color: $lg-accent;
+  color: var(--menu-link);
 }
 
 .source {

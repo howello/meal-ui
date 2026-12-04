@@ -343,6 +343,7 @@ function cookText(order: Order): string {
 <template>
   <view class="app-fixed" :class="themeRootClass">
     <view class="header">
+      <text class="kitchen-label">厨房餐票  /  烹饪</text>
       <view class="header__row">
         <text class="header__title">制作中 · {{ orders.length }} 单</text>
         <KitchenMenuShortcut />
@@ -500,7 +501,7 @@ function cookText(order: Order): string {
 .header {
   flex: 0 0 auto;
   padding: calc(60rpx + var(--status-bar-height)) 28rpx 32rpx;
-  border-radius: 0 0 36rpx 36rpx;
+  border-top: 6rpx solid $lg-accent;
   border-bottom: 1rpx solid $lg-border;
   background: $lg-fill-bar;
   backdrop-filter: blur($lg-blur) saturate($lg-sat);
@@ -514,7 +515,9 @@ function cookText(order: Order): string {
   gap: 20rpx;
 }
 
+.kitchen-label { display:block; color:var(--menu-link); font-size:22rpx; letter-spacing:3rpx; font-weight:700; margin-bottom:10rpx; }
 .header__title {
+  font-family: $menu-heading;
   flex: 1;
   min-width: 0;
   font-size: 36rpx;
@@ -550,7 +553,7 @@ function cookText(order: Order): string {
 
 .timer {
   font-size: 22rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   background-color: $lg-accent-soft;
   padding: 6rpx 16rpx;
   border-radius: 999rpx;
@@ -611,7 +614,7 @@ function cookText(order: Order): string {
   display: inline-block;
   align-self: flex-start;
   font-size: 22rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   background-color: $lg-accent-soft;
   padding: 6rpx 14rpx;
   border-radius: 8rpx;
@@ -622,7 +625,7 @@ function cookText(order: Order): string {
   padding: 16rpx 20rpx;
   border-radius: 16rpx;
   background-color: $lg-accent-soft;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 24rpx;
   font-weight: 600;
 }
@@ -645,7 +648,7 @@ function cookText(order: Order): string {
 .item__done-text {
   font-size: 22rpx;
   font-weight: 600;
-  color: $lg-accent;
+  color: var(--menu-link);
   white-space: nowrap;
 }
 
@@ -660,6 +663,8 @@ function cookText(order: Order): string {
 }
 
 .order__actions {
+  border-top: 1px dashed $lg-border;
+  padding-top: 20rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -681,7 +686,7 @@ function cookText(order: Order): string {
   border-radius: 999rpx;
   font-size: 24rpx;
   font-weight: 600;
-  color: $lg-accent;
+  color: var(--menu-link);
   background: $lg-fill-2;
   border: 1rpx solid $lg-accent-border;
 }
@@ -694,7 +699,7 @@ function cookText(order: Order): string {
   border: 1rpx solid $lg-accent-border;
   border-radius: 18rpx;
   background: $lg-fill-2;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-size: 24rpx;
 }
 

@@ -76,7 +76,7 @@ function openOrder(review: Review) {
 
 <template>
   <view class="page-body" :class="themeRootClass">
-    <GlassNavBar :title="title" />
+    <GlassNavBar section="餐后手记" :title="title" />
 
     <view v-for="review in reviews" :key="review.reviewId" class="card">
       <!-- 评价头部：评分 + 评价时间 -->
@@ -312,7 +312,7 @@ function openOrder(review: Review) {
   border-top: 1rpx solid $lg-line;
   text-align: right;
   font-size: 24rpx;
-  color: $lg-accent;
+  color: var(--menu-link);
   font-weight: 600;
 }
 
