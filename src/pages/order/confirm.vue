@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onLoad, onShow, onHide, onUnload } from "@dcloudio/uni-app";
+import { onLoad } from "@dcloudio/uni-app";
 import { computed, ref } from "vue";
 import { listOrderAssignees, submitOrder, type SubmitOrderItem } from "@/api/order";
 import GlassNavBar from "@/components/GlassNavBar.vue";
@@ -7,34 +7,33 @@ import { useCartStore } from "@/store/cart";
 import { useOrderNotifierLifecycle } from "@/utils/notify";
 import type { OrderAssignee } from "@/types";
 
-const ORDER_REMARK_KEY = "meal-order-remark";
-
 const cartStore = useCartStore();
+const orderRemark = computed({ get: () => cartStore.orderRemark, set: cartStore.setOrderRemark });
 useOrderNotifierLifecycle();
 
-const orderRemark = ref("");
 const now = ref("");
 const submitting = ref(false);
 /** 可指派的厨师；空数组表示家里还没有厨师，禁止下单 */
 const assignees = ref<OrderAssignee[]>([]);
-/** 选中的厨师下标；-1 表示不指派（谁有空谁做） */
-const assignIndex = ref(-1);
+/** 第一个选项表示不指派，由有空的厨师接单。 */
+const assignIndex = ref(0);
 /** 可指派列表是否仍在加载，避免把「加载中」误判成「没有厨师」 */
 const assigneesLoading = ref(true);
+const assigneesFailed = ref(false);
 
 onLoad(() => {
-  const saved = uni.getStorageSync(ORDER_REMARK_KEY);
-  orderRemark.value = typeof saved === "string" ? saved : "";
   now.value = formatNow();
   loadAssignees();
 });
 
-/** 拉取本家庭可指派的厨师；失败时按「没有厨师」处理，不允许提交 */
+/** 获取本家庭的厨师，失败时允许原地重试。 */
 async function loadAssignees() {
   assigneesLoading.value = true;
+  assigneesFailed.value = false;
   try {
     assignees.value = (await listOrderAssignees()) || [];
   } catch (e) {
+    assigneesFailed.value = true;
     assignees.value = [];
   } finally {
     assigneesLoading.value = false;
@@ -48,7 +47,7 @@ const assignOptions = computed(() => [
 ]);
 
 /** 没有可指派厨师时不允许下单，避免产生永远没人接的单 */
-const noChef = computed(() => !assigneesLoading.value && assignees.value.length === 0);
+const noChef = computed(() => !assigneesLoading.value && !assigneesFailed.value && assignees.value.length === 0);
 
 function pickAssignee(index: number) {
   assignIndex.value = index;
@@ -74,7 +73,7 @@ async function submit() {
     uni.showToast({ title: "家里还没有厨师，暂时无法下单", icon: "none" });
     return;
   }
-  if (submitting.value) {
+  if (submitting.value || assigneesLoading.value || assigneesFailed.value) {
     return;
   }
   submitting.value = true;
@@ -89,11 +88,10 @@ async function submit() {
       assignIndex.value > 0 ? assignees.value[assignIndex.value - 1]?.userId ?? null : null;
     const orderId = await submitOrder({
       items,
-      orderRemark: orderRemark.value,
+      orderRemark: cartStore.orderRemark,
       assignUserId,
     });
     cartStore.clear();
-    uni.removeStorageSync(ORDER_REMARK_KEY);
     // 拿到订单号后立刻跳详情，不再等 700ms 的提示动画；
     // 「下单成功」由详情页在数据加载完成后提示（created=1）。
     uni.redirectTo({ url: `/pages/order/detail?orderId=${orderId}&created=1` });
@@ -135,6 +133,7 @@ async function submit() {
     <view class="card">
       <text class="section-title">指派厨师</text>
       <view v-if="assigneesLoading" class="assign-hint">正在加载可指派的厨师…</view>
+      <button v-else-if="assigneesFailed" class="assign-hint" @click="loadAssignees">厨师列表加载失败，点击重试</button>
       <view v-else-if="noChef" class="assign-hint assign-hint--warn">
         家里还没有厨师，暂时无法下单
       </view>
@@ -166,7 +165,7 @@ async function submit() {
 
     <view
       class="submit"
-      :class="{ 'submit--disabled': submitting || noChef }"
+      :class="{ 'submit--disabled': submitting || assigneesLoading || assigneesFailed || noChef }"
       @click="submit"
     >
       <view v-if="submitting" class="submit__spinner"></view>
