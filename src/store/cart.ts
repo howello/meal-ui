@@ -15,6 +15,7 @@ export interface CartLine {
 
 interface CartState {
   lines: CartLine[];
+  orderRemark: string;
 }
 
 /**
@@ -26,6 +27,7 @@ interface CartState {
 export const useCartStore = defineStore("cart", {
   state: (): CartState => ({
     lines: [],
+    orderRemark: "",
   }),
   getters: {
     totalCount: (state): number => state.lines.reduce((sum, line) => sum + line.count, 0),
@@ -34,23 +36,31 @@ export const useCartStore = defineStore("cart", {
   },
   actions: {
     restore() {
-      const raw = uni.getStorageSync(CART_KEY);
-      if (!raw) {
-        return;
-      }
       try {
+        const raw = uni.getStorageSync(CART_KEY);
         const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-        this.lines = parsed?.session === getToken() && getToken() && Array.isArray(parsed.lines) ? parsed.lines : [];
-      } catch (e) {
-        this.lines = [];
+        const token = getToken();
+        if (token && parsed?.session === token && Array.isArray(parsed.lines)) {
+          this.lines = parsed.lines;
+          this.orderRemark = typeof parsed.orderRemark === "string" ? parsed.orderRemark : "";
+          return;
+        }
+      } catch {
+        // 无法读取或归属不明的草稿按空购物车处理。
       }
+      this.$reset();
     },
     persist() {
       try {
-        uni.setStorageSync(CART_KEY, JSON.stringify({ session: getToken(), lines: this.lines }));
+        uni.setStorageSync(CART_KEY, JSON.stringify({ session: getToken(), lines: this.lines, orderRemark: this.orderRemark }));
       } catch (e) {
         // 存储故障不影响内存操作，恢复时仍会检查会话归属。
       }
+    },
+    /** 整单备注与菜品保存在同一份会话草稿中。 */
+    setOrderRemark(value: string) {
+      this.orderRemark = value;
+      this.persist();
     },
     add(dish: Dish, count = 1, remark = "") {
       const exist = this.lines.find((line) => line.dishId === dish.dishId);
@@ -76,10 +86,10 @@ export const useCartStore = defineStore("cart", {
         return;
       }
       if (count <= 0) {
-        this.lines = this.lines.filter((item) => item.dishId !== dishId);
-      } else {
-        line.count = count;
+        this.remove(dishId);
+        return;
       }
+      line.count = count;
       this.persist();
     },
     updateRemark(dishId: number, remark: string) {
@@ -91,12 +101,14 @@ export const useCartStore = defineStore("cart", {
     },
     remove(dishId: number) {
       this.lines = this.lines.filter((item) => item.dishId !== dishId);
-      this.persist();
+      if (this.isEmpty) this.clear();
+      else this.persist();
     },
     clear() {
-      this.lines = [];
+      this.$reset();
       try {
         uni.removeStorageSync(CART_KEY);
+        uni.removeStorageSync("meal-order-remark");
       } catch (e) {
         // 即使无法删除，旧数据也无法通过新会话的归属检查。
       }

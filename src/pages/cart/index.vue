@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onShow, onHide, onUnload } from "@dcloudio/uni-app";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import AppDialog from "@/components/AppDialog.vue";
 import CachedImage from "@/components/CachedImage.vue";
 import GlassButton from "@/components/GlassButton.vue";
@@ -13,8 +13,6 @@ import { useCartStore } from "@/store/cart";
 import { useUserStore } from "@/store/user";
 import { useOrderNotifierLifecycle } from "@/utils/notify";
 import type { CartLine } from "@/store/cart";
-
-const ORDER_REMARK_KEY = "meal-order-remark";
 
 /** 备注默认快捷标签池（样式不变，每次打开按随机顺序展示） */
 const REMARK_TAGS = [
@@ -49,10 +47,10 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 const cartStore = useCartStore();
+const orderRemark = computed({ get: () => cartStore.orderRemark, set: cartStore.setOrderRemark });
 const userStore = useUserStore();
 useOrderNotifierLifecycle();
 
-const orderRemark = ref("");
 const editingId = ref<number | null>(null);
 const draftRemark = ref("");
 
@@ -62,8 +60,6 @@ onShow(() => {
     return;
   }
   cartStore.restore();
-  const saved = uni.getStorageSync(ORDER_REMARK_KEY);
-  orderRemark.value = typeof saved === "string" ? saved : "";
 });
 
 function changeCount(line: CartLine, delta: number) {
@@ -133,10 +129,6 @@ function clearAll() {
   });
 }
 
-function saveOrderRemark() {
-  uni.setStorageSync(ORDER_REMARK_KEY, orderRemark.value);
-}
-
 function goConfirm() {
   if (cartStore.isEmpty) {
     uni.showToast({ title: "购物车是空的", icon: "none" });
@@ -151,7 +143,6 @@ function goConfirm() {
       editingId.value = null;
     }
   }
-  saveOrderRemark();
   uni.navigateTo({ url: "/pages/order/confirm" });
 }
 </script>
@@ -223,7 +214,6 @@ function goConfirm() {
             class="remark-input"
             placeholder="口味 / 忌口，如：爸爸不吃香菜"
             placeholder-class="ph"
-            @blur="saveOrderRemark"
           />
         </GlassCard>
       </template>

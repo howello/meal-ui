@@ -20,6 +20,12 @@ const FILTERS = [
 const orders = ref<Order[]>([]);
 const activeStatus = ref("");
 const loading = ref(false);
+const loadFailed = ref(false);
+const pageSize = 50;
+const pageNum = ref(1);
+const total = ref(0);
+const pageCount = computed(() => Math.max(1, Math.ceil(total.value / pageSize)));
+let requestVersion = 0;
 /** 视角：空为点餐人（自己点的），chef 为厨师（自己制作过的） */
 const scope = ref("");
 const isChefScope = computed(() => scope.value === "chef");
@@ -33,19 +39,31 @@ onShow(() => {
   loadOrders();
 });
 
-async function loadOrders() {
+/** 保留正在看的页码，只采用当前页和筛选条件的最新响应。 */
+async function loadOrders(page = pageNum.value): Promise<void> {
+  const version = ++requestVersion;
+  if (page !== pageNum.value) orders.value = [];
+  pageNum.value = page;
   loading.value = true;
+  loadFailed.value = false;
   try {
     const res = await myOrders({
       status: activeStatus.value || undefined,
-      pageSize: 50,
+      pageNum: page,
+      pageSize,
       scope: scope.value || undefined,
     });
+    if (version !== requestVersion) return;
+    total.value = res.total;
+    if (page > pageCount.value) {
+      await loadOrders(pageCount.value);
+      return;
+    }
     orders.value = res.rows;
-  } catch (e) {
-    orders.value = [];
+  } catch {
+    if (version === requestVersion) loadFailed.value = true;
   } finally {
-    loading.value = false;
+    if (version === requestVersion) loading.value = false;
   }
 }
 
@@ -60,11 +78,17 @@ function handleNotifications(notifications: OrderNotification[]) {
 }
 
 useOrderNotifierLifecycle({ onNotifications: handleNotifications });
-onUnload(refreshOrders.dispose);
+onUnload(() => {
+  requestVersion++;
+  refreshOrders.dispose();
+});
 
 function pickFilter(key: string) {
+  if (activeStatus.value === key) return;
   activeStatus.value = key;
-  loadOrders();
+  orders.value = [];
+  total.value = 0;
+  void loadOrders(1);
 }
 
 function statusText(status: string): string {
@@ -165,13 +189,27 @@ function doCancel(order: Order) {
       </view>
     </view>
 
-    <view v-if="!orders.length" class="empty">{{ loading ? "加载中…" : "还没有订单" }}</view>
+    <button v-if="loadFailed" class="btn page-retry" @click="loadOrders()">加载失败，点击重试</button>
+    <view v-else-if="!orders.length" class="empty">{{ loading ? "加载中…" : "还没有订单" }}</view>
+    <view v-if="pageCount > 1" class="order-pages">
+      <button class="btn" :disabled="pageNum <= 1" @click="loadOrders(pageNum - 1)">上一页</button>
+      <text class="tiny">第 {{ pageNum }} / {{ pageCount }} 页</text>
+      <button class="btn" :disabled="pageNum >= pageCount" @click="loadOrders(pageNum + 1)">下一页</button>
+    </view>
   </view>
 
   <AppDialog :class="themeRootClass" />
 </template>
 
 <style lang="scss" scoped>
+.order-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.order-pages .btn, .page-retry { margin: 0; }
+.order-pages .btn[disabled] { opacity: 0.45; }
+
 /* 状态筛选条：五个胶囊在一行内等分铺满，窄屏只压缩不换行 */
 .filters {
   display: flex;
